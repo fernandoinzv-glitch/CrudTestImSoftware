@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CrudTestImSoftware.Core.Application.Interfaces
+{
+    public interface ICustomMapper<TSource,TDestination>
+    {
+        TDestination Map(TSource source);
+
+    }
+}

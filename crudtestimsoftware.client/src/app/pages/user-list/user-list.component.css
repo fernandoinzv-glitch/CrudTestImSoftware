@@ -1,0 +1,113 @@
+:host ::ng-deep {
+    .ng-dropdown-panel {
+        background-color: white !important;
+    }
+
+    #ng-select-size {
+        width: 18% !important;
+        min-width: 70px;
+        border: 1px solid black;
+    }
+.invalid-feedback{
+    color:red;
+}
+    .actions-cell {
+        cursor: pointer;
+    }
+
+    .table-borderless>tbody>tr>td {
+        border-left: 0px solid;
+        border-right: 0px solid;
+    }
+
+    .table-bordered> :not(caption)>*>* {
+        border-width: 0 1px;
+    }
+
+    .w-8 {
+        width: 8%;
+    }
+
+    .no-data-cls {
+        min-width: 200px;
+    }
+
+    .table>thead {
+        border-top-width: 1px !important;
+    }
+
+    .table {
+        margin-bottom: 0px !important;
+    }
+
+    td {
+        vertical-align: middle !important;
+    }
+
+
+    .dropzone .dz-message {
+        min-height: 70px !important;
+    }
+
+    .min-height-80 {
+        min-height: 80px !important;
+    }
+
+    .symbol {
+        cursor: pointer;
+    }
+
+    .header-text {
+        margin-right: 12px;
+    }
+
+    .page-link {
+        padding: 0.095rem 0.48rem;
+    }
+
+    .table-gridjs {
+        table {
+            border-left: none !important;
+            border-right: none !important;
+        }
+
+        th {
+
+            color: var(--vz-secondary-color) !important;
+            background-color: #f3f6f9; 
+        }
+    }
+
+
+    .form-check-input:checked {
+        background-color: #25a0e2;
+        border-color: #25a0e2;
+    }
+
+    #tickets-table-length {
+        flex: 1 1 auto;
+        padding: 0.5rem 1rem; 
+    }
+
+    .card-header {
+        border-bottom: 0px !important;
+    }
+
+
+    .text-muted {
+        color: #9599AD !important;
+    }
+
+    .ri-close-fill:before {
+        vertical-align: text-top;
+        border-left: 1px solid #9599AD !important;
+        padding-left: 2px;
+        margin-left: 2px;
+    }
+
+    .card-body {
+        padding: 0px !important;
+    }
+    
+
+}
