@@ -68,7 +68,6 @@ namespace CrudTestImSoftware.Infrastucture.Repositories.Base
         /// Gets the paged list.
         /// </summary>
         /// <param name="page">The page.</param>
-        /// <param name="tableName">Name of the table.</param>
         /// <returns>Response&lt;IEnumerable&lt;T&gt;&gt;.</returns>
         public async  Task<Core.Application.Dto.Response<PaginatedListInfo<T>>> GetPagedData(Pagination page)
         {

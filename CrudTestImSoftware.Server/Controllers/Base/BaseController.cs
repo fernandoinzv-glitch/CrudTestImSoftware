@@ -1,4 +1,5 @@
-﻿using CrudTestImSoftware.Core.Application.Dto;
+﻿using Azure;
+using CrudTestImSoftware.Core.Application.Dto;
 using CrudTestImSoftware.Core.Application.Services.Base;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,8 +10,7 @@ namespace CrudTestImSoftware.Api.Controllers.Base
     /// Base controller with all of the basic operations
     /// </summary>
     /// <typeparam name="TEntity">The type of the t entity.</typeparam>
-    /// <typeparam name="TCreateDTO">The type of the t create dto.</typeparam>
-    /// <typeparam name="TUpdateDTO">The type of the t update dto.</typeparam>
+    /// <typeparam name="TDto">The type of the t dto.</typeparam>
     /// <param name="crudService"></param>
     /// <remarks>Injects an implementation of crudService</remarks>
     [ApiController]
@@ -29,19 +29,39 @@ namespace CrudTestImSoftware.Api.Controllers.Base
         public virtual async Task<IActionResult> Insert([FromBody] TEntity dto)
         {
 
-            return Ok(await crudService.Add(dto));
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState); 
+            }
+
+
+            var response = await crudService.Add(dto);
+            if(response.IsValid)
+                   return Ok(response);
+            return BadRequest(response);
         }
         [HttpPut, Route("{id}")]
         public virtual async Task<IActionResult> Update([FromBody] TDto dto, [FromRoute] int id)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState); 
+            }
 
-            return Ok(await crudService.Update(dto, id));
+
+            var response = await crudService.Update(dto, id);
+            if (response.IsValid)
+                return Ok(response);
+            return BadRequest(response);
         }
 
         [HttpDelete, Route("{id}")]
         public virtual async Task<IActionResult> Delete(int id)
         {
-            return Ok(await crudService.Delete(id));
+           var response =await crudService.Delete(id);
+            if (response.IsValid)
+                return Ok(response);
+            return BadRequest(response);
         }
         [HttpGet("page")]
 
